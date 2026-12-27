@@ -38,7 +38,7 @@ the pairs deferred at `DEPTH_LIMIT`.
 
 ## Code Conventions
 
-- **Yarn 4** — `yarn@4.17.1`, node-modules linker
+- **Yarn 4** — node-modules linker
 - **TypeScript 7** — native compiler, type check only (`noEmit`), ESNext target, NodeNext modules
 - **Strict beyond `strict`** — `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`, `verbatimModuleSyntax`,
   `erasableSyntaxOnly`
