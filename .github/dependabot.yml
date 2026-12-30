@@ -32,7 +32,9 @@ updates:
         update-types:
           - minor
           - patch
-    # constraint: `vp migrate` updates both; Dependabot leaves the `vite` resolution and the bundled `vitest` behind
+    # constraint: `vp migrate` updates these packages together; Dependabot raises one without the others
     ignore:
       - dependency-name: vite-plus
       - dependency-name: '@vitest/coverage-v8'
+      - dependency-name: vite
+      - dependency-name: vitest

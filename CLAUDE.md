@@ -47,12 +47,15 @@ the pairs deferred at `DEPTH_LIMIT`.
   `engines.node`. publint and attw check the manifest against the output
 - **ESM only** — `"type": "module"`, `.js` extensions in imports
 - **Vite+ toolchain** — `vp` drives vitest, tsdown, oxlint and oxfmt; everything is configured in `vite.config.ts`
-- **`vite-plus/test`** — test and benchmark files import the test API from it. The package depends on neither `vitest`
-  nor `oxlint`; `vite-plus` bundles both
+- **`vite-plus/test`** — test and benchmark files import the test API from it. The package does not depend on `oxlint`,
+  which `vite-plus` bundles
 - Update Vite+ with the global `vp`: run `vp upgrade`, then `vp migrate`. Keep the `vite` resolution that it writes and
   undo its other package-manager settings. Replace each `catalog:` with a plain version, because Dependabot cannot
   update Yarn catalogs. Then remove the catalog and the added `npmPreapprovedPackages` entries from `.yarnrc.yml`, and
-  any `vitest` resolution or dependency. Run `vp install` last: it updates the lockfile.
+  any `vitest` resolution. Run `vp install` last: it updates the lockfile.
+- `package.json` declares `vite` and `vitest` to meet peer dependencies: `@vitest/coverage-v8` needs `vitest`, and
+  `vitest` needs `vite`. Keep both and `@vitest/coverage-v8` at the exact versions that `vp migrate` writes to the
+  catalog.
 - **`@ver0/oxlint-config`** — `javascript`, `typescript` + `typescriptUnsafe`, `node` and `vitest` presets. The unsafe
   preset disables the `no-unsafe-*` family (intentional, the core function uses `any`)
 - **Conventional commits** — `feat`, `fix`, `perf`, `refactor`, `test`, `chore`, `docs`
