@@ -1382,7 +1382,7 @@ __metadata:
     "@arethetypeswrong/core": "npm:^0.18.5"
     "@types/deep-equal": "npm:^1.0.4"
     "@ver0/oxlint-config": "npm:^2.0.4"
-    "@vitest/coverage-v8": "npm:^5.1.2"
+    "@vitest/coverage-v8": "npm:5.1.2"
     deep-equal: "npm:^2.2.3"
     dequal: "npm:^2.0.3"
     fast-deep-equal: "npm:^3.1.5"
@@ -1390,7 +1390,9 @@ __metadata:
     react-fast-compare: "npm:^3.2.4"
     semantic-release: "npm:^26.0.3"
     typescript: "npm:^7.1.2"
+    vite: "npm:@voidzero-dev/vite-plus-core@8.4.5000"
     vite-plus: "npm:^1.12.0"
+    vitest: "npm:5.1.2"
   languageName: unknown
   linkType: soft
 
@@ -1438,7 +1440,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@vitest/coverage-v8@npm:^5.1.2":
+"@vitest/coverage-v8@npm:5.1.2":
   version: 5.1.2
   resolution: "@vitest/coverage-v8@npm:5.1.2"
   dependencies:
