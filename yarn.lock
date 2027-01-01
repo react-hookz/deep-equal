@@ -1381,7 +1381,7 @@ __metadata:
   dependencies:
     "@arethetypeswrong/core": "npm:^0.18.5"
     "@types/deep-equal": "npm:^1.0.4"
-    "@ver0/oxlint-config": "npm:^2.0.4"
+    "@ver0/oxlint-config": "npm:^2.0.5"
     "@vitest/coverage-v8": "npm:5.1.2"
     deep-equal: "npm:^2.2.3"
     dequal: "npm:^2.0.3"
@@ -1396,15 +1396,15 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@ver0/oxlint-config@npm:^2.0.4":
-  version: 2.0.4
-  resolution: "@ver0/oxlint-config@npm:2.0.4"
+"@ver0/oxlint-config@npm:^2.0.5":
+  version: 2.0.5
+  resolution: "@ver0/oxlint-config@npm:2.0.5"
   peerDependencies:
     oxlint: ^1.87.0
   peerDependenciesMeta:
     oxlint:
       optional: true
-  checksum: 10c0/0a76b514f1cb5ee00b56b9dc131bdd0b79b68ffed2670c1b6c62c25966461fdd4373bf04ba5bc12e9f90d6dc5a3fa3c4fdcd16b990bf0eaedea0356812046f7d
+  checksum: 10c0/2440a4a31326da3cf36bb138a6e7fc662a44ef2ddb6f2be0b12182e4a17d80947fe6023862612781a84fb8bf411508ce1816e4cdd7b2f0e5c039976b26db7847
   languageName: node
   linkType: hard
 
