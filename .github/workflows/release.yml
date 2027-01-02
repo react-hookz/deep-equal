@@ -1,10 +1,12 @@
 name: 'Release'
 
 on:
-  workflow_run:
-    workflows: ['CI']
-    types: [completed]
-    branches: [master]
+  workflow_dispatch:
+    inputs:
+      sha:
+        description: 'The commit that CI passed'
+        required: true
+        type: string
 
 permissions: {}
 
@@ -12,7 +14,8 @@ jobs:
   semantic-release:
     name: 'Release'
     runs-on: ubuntu-latest
-    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event != 'pull_request'
+    # constraint: only CI starts this workflow with the job token, so a person cannot publish a commit that CI did not pass
+    if: github.actor == 'github-actions[bot]'
     permissions:
       contents: write
       issues: write
@@ -23,7 +26,7 @@ jobs:
       - name: 'Checkout'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ github.event.workflow_run.head_sha }}
+          ref: ${{ inputs.sha }}
           # constraint: the install and build steps run third-party code, which must not find the job token in the git
           # configuration
           persist-credentials: false
