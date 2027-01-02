@@ -9,8 +9,8 @@ on:
       - master
   workflow_dispatch:
 
-# Superseded PR runs are pointless; master runs must finish, since Release
-# triggers on their completion.
+# Superseded PR runs are pointless; master runs must finish, since their last
+# job starts Release.
 concurrency:
   group: '${{ github.workflow }}-${{ github.ref }}'
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
@@ -129,10 +129,33 @@ jobs:
     permissions:
       pull-requests: write
       contents: write
+      actions: write
     needs: ['ci-ok']
     if: github.actor == 'dependabot[bot]' && github.event_name == 'pull_request'
     steps:
       - uses: fastify/github-action-merge-dependabot@73ec4cbb5e56df5591eae286972d5b2201ffe90f # v3.15.0
+        id: merge
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           target: minor
+
+      # constraint: GitHub starts no push run for a merge made with the job token
+      - name: 'Start CI on master'
+        if: steps.merge.outputs.merge_status == 'merged'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run ci.yml --repo "$GITHUB_REPOSITORY" --ref master
+
+  # constraint: GitHub starts no workflow_run run after a CI run that the job token started, so CI starts Release itself
+  start-release:
+    name: 'Start Release'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    needs: ['ci-ok']
+    if: github.ref == 'refs/heads/master'
+    steps:
+      - name: 'Start Release'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run release.yml --repo "$GITHUB_REPOSITORY" --ref master --field sha="$GITHUB_SHA"
